@@ -1,0 +1,17 @@
+[package]
+name = "notations"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+
+[dependencies]
+iced = { version = "0.14", features = ["advanced"] }
+ttf-parser = "0.25.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cpal = "=0.17.3"
+core-foundation = "=0.10.1"
+vst3 = { path = "vendor/vst3" }
+objc2 = "=0.5.3"
+objc2-app-kit = { version = "=0.2.2", default-features = false, features = ["NSGraphics", "NSResponder", "NSView", "NSWindow"] }
+objc2-foundation = { version = "=0.2.2", default-features = false, features = ["NSGeometry", "NSString"] }
